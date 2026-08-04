@@ -1,11 +1,20 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import joblib
-import tensorflow as tf
 import plotly.express as px
 
-from tensorflow.keras.models import load_model
+try:
+    import joblib
+except Exception as e:
+    st.error(f"Joblib import failed: {e}")
+    st.stop()
+
+try:
+    import tensorflow as tf
+    from tensorflow.keras.models import load_model
+except Exception as e:
+    st.error(f"TensorFlow import failed: {e}")
+    st.stop()
 
 # ---------------------------------------------------
 # PAGE CONFIGURATION
